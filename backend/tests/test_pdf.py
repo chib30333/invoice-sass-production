@@ -46,7 +46,8 @@ def positions(pdf: bytes) -> list[dict]:
         def visit(t, cm, tm, *_):
             if t.strip():
                 x, y = tm[4], tm[5]
-                runs.append((t, x * cm[0] + y * cm[2] + cm[4], height - (x * cm[1] + y * cm[3] + cm[5])))
+                # pypdf >= 6 prefixes later runs on the same line with a space; the position is unaffected
+                runs.append((t.lstrip(), x * cm[0] + y * cm[2] + cm[4], height - (x * cm[1] + y * cm[3] + cm[5])))
         page.extract_text(visitor_text=visit)
         out.append({"runs": runs, "text": page.extract_text()})
     return out
