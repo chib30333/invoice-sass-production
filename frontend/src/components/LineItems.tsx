@@ -51,7 +51,7 @@ function Row({ it, currency, periodErr, onChange, onRemove }: { it: LineItem; cu
           </div>
           <button className="btn btn-icon" aria-label="Remove line item" style={{ marginTop: 22 }} onClick={() => onRemove(k)}><Icon name="close" strokeWidth={2} /></button>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr) 68px 104px", gap: 10, alignItems: "end" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(136px, 1fr))", gap: 10, alignItems: "end" }}>
           <Field label="Work from" htmlFor={`from-${k}`}><Input id={`from-${k}`} className="num" type="date" value={it.work_from ?? ""} onChange={(e) => onChange(k, { work_from: e.target.value || null })} style={{ padding: "0 8px", fontSize: 13 }} /></Field>
           <Field label="Work to" htmlFor={`to-${k}`}><Input id={`to-${k}`} className="num" type="date" invalid={periodErr} value={it.work_to ?? ""} onChange={(e) => onChange(k, { work_to: e.target.value || null })} style={{ padding: "0 8px", fontSize: 13 }} /></Field>
           <Field label="Qty" htmlFor={`qty-${k}`}><Input id={`qty-${k}`} className="num" type="number" min={0} step={1} value={it.quantity} onChange={(e) => onChange(k, { quantity: e.target.value }, "totals")} style={{ textAlign: "right" }} /></Field>

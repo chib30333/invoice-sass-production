@@ -26,7 +26,7 @@ function clientBlock(attention: string, email: string, address: string) {
 
 function Cell({ w, align = "center", head, children }: { w: number; align?: "left" | "center"; head?: boolean; children: ReactNode }) {
   return (
-    <div style={{ flex: `0 0 ${w}px`, paddingLeft: align === "left" ? 4 : 0, paddingTop: head ? 4.1 : 0, textAlign: align }}>
+    <div style={{ flex: `0 0 ${w}px`, minWidth: 0, paddingLeft: align === "left" ? 4 : 0, paddingTop: head ? 4.1 : 0, textAlign: align }}>
       <div style={head ? txt(9, 1.333, true) : txt(9.75, 1.2308)}>{children}</div>
     </div>
   );
@@ -89,7 +89,7 @@ export function PdfSheet({ draft, settings, client, updating, highlight, flying,
           {draft.items.map((it, i) => (
             <div key={it.key} style={{ display: "flex", borderBottom: `1px solid ${RULE}`, padding: "4.3px 0 5.6px" }}>
               <Cell w={COLS.num} align="left">{i + 1}</Cell>
-              <div style={{ flex: `0 0 ${COLS.desc}px`, paddingLeft: 4 }}>
+              <div style={{ flex: `0 0 ${COLS.desc}px`, minWidth: 0, paddingLeft: 4 }}>
                 <div style={txt(9.75, 1.2308, false, { width: DESC_TEXT_W, whiteSpace: "pre-wrap", overflowWrap: "anywhere" })}>{it.description}</div>
               </div>
               <Cell w={COLS.period}>{fmtPeriod(it.work_from, it.work_to)}</Cell>
